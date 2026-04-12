@@ -61,7 +61,7 @@ form>label{
     color: antiquewhite;
 
 }
-#btn{
+#btn, #btn-2{
     width: 120px;
     border: none;
     border-radius: 5px;

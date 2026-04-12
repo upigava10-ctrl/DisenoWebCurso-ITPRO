@@ -1,4 +1,5 @@
 <?php
+    session_start();
     $sitios2=[
             "Inicio"=> "./index.php",
             "SobreNosotros"=>"./SobreNosotros.php",
@@ -34,36 +35,29 @@
     <button id="btn"><a id="btn-ref" href="./login2.php">Iniciar Sesion</a></button>
     
     </header>
-
-       
+        <?php
+            if (!empty($_SESSION)) {
     
-
+                if (isset($_SESSION)) {
+                    $user=$_SESSION['user'];
+                    $pass=$_SESSION['pass'];
+                    echo "<div>Sesión de $user</div>";
+                }
+            }
+                    
+        ?>
 
     <h2>
         <?php
         $nombre= "Santiagoooo";
-        echo "Hola ".$nombre;
+        echo "<h1>Hola ".$nombre."</h1>";
         $nombre= "Auraaa";
-        echo "Hola $nombre ackascmnpasc";
+        echo "<h1>Hola $nombre</h1>";
         
         ?>
         
     </h2>
     
-    <?php
-    if (!empty($_GET)) {
-        if ($_SERVER['REQUEST_METHOD']==='GET') {
-            if (isset($_GET["user"])) {
-                $user= $_GET["user"];
-                $pass=$_GET["pass"];
-                echo "<div>$user</div>";
-                echo "<div>$pass</div>";
-            }
-        }
-                
-    }
-                
-    ?>
 
     <footer id="footer">
         

@@ -1,4 +1,5 @@
 <?php
+    session_start();
     $sitios2=[
             "Inicio"=> "./index.php",
             "SobreNosotros"=>"./SobreNosotros.php",
@@ -52,22 +53,37 @@
 
         <button id="btn-send" type="submit">Enviar</button>
     </form>
+    <?php
+        if ($_SERVER['REQUEST_METHOD']==='POST') {
+            session_destroy();
+            header("Location:./login2.php");
+            exit; 
 
+            }
+    ?>
+
+    <?php
+        if (!empty($_SESSION)) {
+            $user = $_SESSION["user"];
+            $pass = $_SESSION["pass"];
+            header("Location:./home/dashboard.php");
+            exit; 
+        }
+                
+    ?>
      <?php
     
     if (!empty($_GET)) {
         if ($_SERVER['REQUEST_METHOD']==='GET') {
-        if (isset($_GET["empty"])) {
+            if (isset($_GET["empty"])) {
                 $empty= $_GET["empty"];
                 echo "<div>$empty</div>";
                     }
-                    
-            if (isset($_GET["user"])|isset($_GET["pass"])) {
-                        $user = $_GET["user"];
-                        $pass = $_GET["pass"];
-                        echo " <div>Credenciales incorrectas</div>";
-                        }
-            
+                        
+            if (isset($_GET["error"])) {
+                $error = $_GET["error"];
+                echo " <div>$error</div>";
+                }            
     }
 
     }

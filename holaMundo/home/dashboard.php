@@ -1,4 +1,6 @@
 <?php
+    session_start();
+
     $credenciales=[
         "user"=>"Santi",
         "pass"=>"aura",
@@ -12,14 +14,13 @@
         
     function menu($sitios2,$class){
         foreach ($sitios2 as $sitio=>$valor) {
-            
-            echo "<div class='$class' id='$sitio-id'>
-                    <a id='menu' href='$valor'> 
-                    $sitio 
-                    </a>
-                  </div>";
+            echo "<div class='$class' id='$sitio-id'><a id='menu' href='$valor'>$sitio</a></div>";
             }
     };
+
+    function cerrarSesion() {
+            
+    }
  ?>
 
 <!DOCTYPE html>
@@ -38,33 +39,41 @@
                 menu($sitios2,"header");
             ?>
         </nav>
-        <button id="btn-2"><a id="btn-ref" href="./login2.php">Cerrar Sesión
-            <?php
-            session_destroy();
-            ?>
-        </a></button>
+        <form action="../login2.php" method="POST">
+            <button id="btn-2" type="submit">Cerrar Sesión</button>
+        </form>
+        
 
     </header>
 
+     <?php
+        if (!empty($_SESSION)) {
+            $user = $_SESSION["user"];
+            echo "<h1>Bienvenido $user</h1>";
+        }
+  
+                
+    ?>
+
     
    <?php
-   if ($_SERVER['REQUEST_METHOD']==='POST') {
+   if ($_SERVER['REQUEST_METHOD']==='POST' ) {
     $user = $_POST["user"];
     $pass = $_POST["pass"]; 
 
-    if(empty($user)|empty($pass)){
+    if(empty($user)||empty($pass)){
         $empty="Campos Vacios";
         header("Location:../login2.php?empty=$empty");
         exit;        
     }
     if ($user===$credenciales["user"]&&$pass===$credenciales["pass"]) {
-        session_star();
         $_SESSION['user']=$user;
         $_SESSION['pass']=$pass;
         echo "<h1>Bienvenido $user</h1>";
 
     }else{
-        header("Location:../login2.php?user=$user&pass=");        
+        $error="Credenciales incorrectas";
+        header("Location:../login2.php?error=$error");        
         exit;
     }
 
