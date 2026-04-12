@@ -38,7 +38,7 @@
 
     </header>
 
-    <form action="./home/dashboard.php" method="POST">
+    <form action="./home/dashboard2.php" method="POST">
         <label for="user">
             <span>Usuario</span>
             <input type="text" name="user">
@@ -52,6 +52,23 @@
         </label>
 
         <button id="btn-send" type="submit">Enviar</button>
+        <?php
+        
+        if (!empty($_GET)) {
+        if ($_SERVER['REQUEST_METHOD']==='GET') {
+            if (isset($_GET["empty"])) {
+                $empty= $_GET["empty"];
+                echo "<div>$empty</div>";
+                    }
+                        
+            if (isset($_GET["error"])) {
+                $error = $_GET["error"];
+                echo " <div>$error</div>";
+                }            
+        }
+        
+        }
+        ?>
     </form>
     <?php
         if ($_SERVER['REQUEST_METHOD']==='POST') {
@@ -70,23 +87,6 @@
             exit; 
         }
                 
-    ?>
-     <?php
-    
-    if (!empty($_GET)) {
-        if ($_SERVER['REQUEST_METHOD']==='GET') {
-            if (isset($_GET["empty"])) {
-                $empty= $_GET["empty"];
-                echo "<div>$empty</div>";
-                    }
-                        
-            if (isset($_GET["error"])) {
-                $error = $_GET["error"];
-                echo " <div>$error</div>";
-                }            
-    }
-
-    }
     ?>
 
 

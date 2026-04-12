@@ -18,9 +18,6 @@
             }
     };
 
-    function cerrarSesion() {
-            
-    }
  ?>
 
 <!DOCTYPE html>
