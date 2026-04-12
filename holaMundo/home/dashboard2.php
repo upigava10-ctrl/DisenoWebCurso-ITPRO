@@ -65,18 +65,18 @@
         header("Location:../login2.php?empty=$empty");
         exit;        
     }
-    if (!$userCheck) {
-        foreach ($credenciales as $user_cred => $pass_cred) {
-            if ($user_cred===$user) {
-                if ($pass_cred===$pass) {
-                    $_SESSION['user']=$user;
-                    $_SESSION['pass']=$pass;
-                    echo "<h1>Bienvenido $user</h1>";
-                }
+    
+    foreach ($credenciales as $user_cred => $pass_cred) {
+        if ($user_cred===$user) {
+            $userCheck=true;
+            if ($pass_cred===$pass) {
+                $_SESSION['user']=$user;
+                $_SESSION['pass']=$pass;
+                echo "<h1>Bienvenido $user</h1>";
             }
         }
-
-    }else{
+    }
+    if (!$userCheck) {
         $error="Credenciales incorrectas";
         header("Location:../login2.php?error=$error");        
         exit;
