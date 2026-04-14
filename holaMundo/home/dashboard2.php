@@ -53,13 +53,26 @@
     // $userChecker=false;     
 
     require "../db/conexionDB.php";
-        $query="SELECT * FROM users WHERE email='$user'";
-        $resultado=$conn-> query($query);
-        $result=$resultado->fetch_assoc();
-
-        if ($user==$result['email'] && $pass==$result['password']) {
-            echo $result['email'];
+        $query="SELECT * FROM users WHERE email='$user' AND password='$pass'";
+        $resultado=$conn-> multi_query($query);
+        // $result=$resultado->fetch_assoc();
+        
+        if ($resultado) {
+            // echo $resultado['email']."se ha iniciado sesion";
+            while ($row=$resultado->fetch_assoc()) {
+                echo $row['email']."<br>";
+                
+            }
+            
+        }else{
+            header("Location:../login2.php?empty=$empty");
+            exit; 
         }
+
+
+        // if ($user==$result['email'] && $pass==$result['password']) {
+        //     echo $result['email'];
+        // }
         
         
         
