@@ -1,21 +1,11 @@
 <?php
-    session_start();
-    $sitios2=[
+$sitios2=[
             "Inicio"=> "./index.php",
             "SobreNosotros"=>"./SobreNosotros.php",
             "Contacto"=>"./Contacto.php",
             "Organigrama"=>"./Organigrama.php"
             ];
-        
-    function menu($sitios2,$class){
-        foreach ($sitios2 as $sitio=>$valor) {
-            
-            echo "<div class='$class' id='$sitio-id'><a id='menu' href='$valor'> $sitio </a></div>";
-            }
-    };
- ?>
-
-
+        ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,13 +18,9 @@
 
     <header>
     
-        </nav>
-            <?php
-                menu($sitios2,"header");
-            ?>
-        </nav>
-        
-
+        <?php
+        require "./components/header.php"
+        ?>
 
     </header>
 
@@ -52,8 +38,8 @@
         </label>
 
         <button id="btn-send" type="submit">Enviar</button>
-        <?php
-        
+
+        <?php // IMPRIMIR MENSAJES GET
         if (!empty($_GET)) {
         if ($_SERVER['REQUEST_METHOD']==='GET') {
             if (isset($_GET["empty"])) {
@@ -70,7 +56,7 @@
         }
         ?>
     </form>
-    <?php
+    <?php //CERRAR SESIÓN
         if ($_SERVER['REQUEST_METHOD']==='POST') {
             session_destroy();
             header("Location:./login2.php");
@@ -83,7 +69,7 @@
         if (!empty($_SESSION)) {
             $user = $_SESSION["user"];
             $pass = $_SESSION["pass"];
-            header("Location:./home/dashboard.php");
+            header("Location:./home/dashboard2.php");
             exit; 
         }
                 
@@ -91,18 +77,9 @@
 
 
 
-     <footer id="footer">
-        
-        <div>
-            <img src="https://www.whiskas.com.mx/cdn-cgi/image/format=auto,q=90/sites/g/files/fnmzdf8961/files/2022-11/eduquer-son-Chaton-comment-bien-eduquer-son-Chaton.jpg" alt="">
-        </div>
-        <div>
-            <?php
-                menu($sitios2,"foot");
-            ?>
-        </div>
-
-    </footer>
+     <?php
+        require "./components/footer.php"
+    ?>
 
 </body>
 </html>

@@ -1,19 +1,11 @@
 <?php
-    session_start();
-    $sitios2=[
+$sitios2=[
             "Inicio"=> "./index.php",
             "SobreNosotros"=>"./SobreNosotros.php",
             "Contacto"=>"./Contacto.php",
             "Organigrama"=>"./Organigrama.php"
             ];
-        
-    function menu($sitios2,$class){
-        foreach ($sitios2 as $sitio=>$valor) {
-            
-            echo "<div class='$class' id='$sitio-id'><a id='menu' href='$valor'> $sitio </a></div>";
-            }
-    };
- ?>
+        ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,11 +18,9 @@
 <body>
     <header>
     
-    </nav>
-            <?php
-                menu($sitios2,'header');
-            ?>
-    </nav>
+    <?php
+        require "./components/header.php"
+    ?>
     
     <button id="btn"><a id="btn-ref" href="./login2.php">Iniciar Sesion</a></button>
     
@@ -50,18 +40,10 @@
     <h1>ORGANIGRAMA</h1>
     
 
-    <footer id="footer">
-        
-        <div>
-            <img src="https://www.whiskas.com.mx/cdn-cgi/image/format=auto,q=90/sites/g/files/fnmzdf8961/files/2022-11/eduquer-son-Chaton-comment-bien-eduquer-son-Chaton.jpg" alt="">
-        </div>
-        <div>
-            <?php
-                menu($sitios2,'foot');
-            ?>
-        </div>
+    <?php
+        require "./components/footer.php"
+    ?>
 
-    </footer>
 
 
 </body>

@@ -1,24 +1,18 @@
 <?php
-    session_start();
 
     $credenciales=[
-        "Santi"=>"aura",
+        "santi"=>"aura",
         "Dante"=>"sebas",
-        "Durazno"=>"dante"
+        "Durazno"=>"dante",
+        "Rios"=>"Monte",
+        "santi.rios@gmail.com"=>"aura"
     ]; 
-
      $sitios2=[
             "Inicio"=> "../index.php",
             "SobreNosotros"=>"../SobreNosotros.php",
             "Contacto"=>"../Contacto.php",
             "Organigrama"=>"../Organigrama.php"
         ];
-        
-    function menu($sitios2,$class){
-        foreach ($sitios2 as $sitio=>$valor) {
-            echo "<div class='$class' id='$sitio-id'><a id='menu' href='$valor'>$sitio</a></div>";
-            }
-    };
  ?>
 
 <!DOCTYPE html>
@@ -32,11 +26,11 @@
 <body>
     <header>
     
-        </nav>
-            <?php
-                menu($sitios2,"header");
-            ?>
-        </nav>
+        <?php
+
+        require "../components/header.php";
+        ?>
+        
         <form action="../login2.php" method="POST">
             <button id="btn-2" type="submit">Cerrar Sesión</button>
         </form>
@@ -44,13 +38,11 @@
 
     </header>
 
-     <?php
+        
+    <?php
         if (!empty($_SESSION)) {
-            $user = $_SESSION["user"];
-            echo "<h1>Bienvenido $user</h1>";
-        }
-  
-                
+        $user = $_SESSION["user"];
+        echo "<h1>Bienvenido $user</h1>";}
     ?>
 
     
@@ -58,47 +50,50 @@
    if ($_SERVER['REQUEST_METHOD']==='POST' ) {
     $user = $_POST["user"];
     $pass = $_POST["pass"]; 
-    $userCheck=false;
+    // $userChecker=false;     
 
-    if(empty($user)||empty($pass)){
-        $empty="Campos Vacios";
-        header("Location:../login2.php?empty=$empty");
-        exit;        
-    }
-    
-    foreach ($credenciales as $user_cred => $pass_cred) {
-        if ($user_cred===$user) {
-            $userCheck=true;
-            if ($pass_cred===$pass) {
-                $_SESSION['user']=$user;
-                $_SESSION['pass']=$pass;
-                echo "<h1>Bienvenido $user</h1>";
-            }
+    require "../db/conexionDB.php";
+        $query="SELECT * FROM users WHERE email='$user'";
+        $resultado=$conn-> query($query);
+        $result=$resultado->fetch_assoc();
+
+        if ($user==$result['email'] && $pass==$result['password']) {
+            echo $result['email'];
         }
-    }
-    if (!$userCheck) {
-        $error="Credenciales incorrectas";
-        header("Location:../login2.php?error=$error");        
-        exit;
-    }
+        
+        
+        
+    // if(empty($user)||empty($pass)){
+    //     $empty="Campos Vacios";
+    //     header("Location:../login2.php?empty=$empty");
+    //     exit;        
+    //     }
+        
+    //     foreach ($credenciales as $user_cred => $pass_cred) {
+    //         if ($user_cred===$user) {
+    //             if ($pass_cred===$pass) {
+    //                 $userChecker=true;
+    //                 $_SESSION['user']=$user;
+    //                 $_SESSION['pass']=$pass;
+    //                 echo "<h1>Bienvenido $user</h1>";
+                    
 
-}
-   
+    //                 }
+    //                 }
+    //                 }
+    //                 if (!$userCheck) {
+    //                     $error="Credenciales incorrectas";
+    //                     header("Location:../login2.php?error=$error");        
+    //                     exit;
+    //                     }
+                        }
+                        
    ?> 
 
 
-    <footer id="footer">
-        
-        <div>
-            <img src="https://www.whiskas.com.mx/cdn-cgi/image/format=auto,q=90/sites/g/files/fnmzdf8961/files/2022-11/eduquer-son-Chaton-comment-bien-eduquer-son-Chaton.jpg" alt="">
-        </div>
-        <div>
-            <?php
-                menu($sitios2,"foot");
-            ?>
-        </div>
-
-    </footer>
+    <?php
+        require "../components/footer.php"
+    ?>
 
 
 </body>
