@@ -23,6 +23,7 @@ $sitios2=[
         ?>
         
     <button id="btn"><a id="btn-ref" href="./login2.php">Iniciar Sesion</a></button>
+    <button id="btn"><a id="btn-ref" href="./registro.php">Registro</a></button>
     
     </header>
         <?php

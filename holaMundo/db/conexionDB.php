@@ -1,5 +1,5 @@
 <?php
-$conn=new mysqli("localhost","root","","it-pro");
+// $conn=new mysqli("localhost","root","","it-pro");
 
 // $query="SELECT * FROM users";
 
@@ -10,5 +10,13 @@ $conn=new mysqli("localhost","root","","it-pro");
 //     echo $row['email']."<br>";
     
 // }
-
+?>
+<?php
+try {
+    $pdo=new PDO("mysql: host=localhost; dbname=it-pro",
+     "root","");
+    echo "<p>conexion exitosa</p>";
+} catch (PDOException $error) {
+    echo "$error->getMessage()";
+}
 ?>

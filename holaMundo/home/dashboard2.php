@@ -53,21 +53,38 @@
     // $userChecker=false;     
 
     require "../db/conexionDB.php";
-        $query="SELECT * FROM users WHERE email='$user' AND password='$pass'";
-        $resultado=$conn-> multi_query($query);
-        // $result=$resultado->fetch_assoc();
-        
-        if ($resultado) {
-            // echo $resultado['email']."se ha iniciado sesion";
-            while ($row=$resultado->fetch_assoc()) {
-                echo $row['email']."<br>";
-                
-            }
+
+        $query="SELECT * FROM users WHERE email=? AND password=?";
+        $stmt=$pdo->prepare($query);
+        $stmt->execute([$user,$pass]);
+        $result=$stmt->fetch();
             
-        }else{
+
+        // $resultado=$conn-> multi_query($query);
+       
+
+        if ($result) {
+            echo $result['email']."se ha iniciado sesion";
+            
+            }
+        else{
+            $empty="campos vacios";
             header("Location:../login2.php?empty=$empty");
             exit; 
         }
+
+
+    //     $query="SELECT * FROM users WHERE email='$user' AND password='$pass'";
+        // $resultado=$conn-> multi_query($query);
+        // $result=$resultado->fetch_assoc();
+        
+    //     if ($resultado) {
+    //         // echo $resultado['email']."se ha iniciado sesion";
+            
+    //     }else{
+    //         header("Location:../login2.php?empty=$empty");
+    //         exit; 
+    //     }
 
 
         // if ($user==$result['email'] && $pass==$result['password']) {
